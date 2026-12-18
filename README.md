@@ -1,6 +1,8 @@
 NetAirSat - A LEO Constellation Simulation Framework for OMNeT++/INET
 ===
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25391008.svg)](https://doi.org/10.5281/zenodo.25391008)
+
 ![Constellation](images/Constellation.png)
 
 NetAirSat simulates real LEO satellite constellations in OMNeT++ / INET, and
@@ -335,7 +337,8 @@ links and the routing.
 ## Citation
 
 To cite NetAirSat itself, see [Authors](#authors) and
-[CITATION.cff](CITATION.cff).
+[CITATION.cff](CITATION.cff), or use its DOI
+[10.5281/zenodo.25391008](https://doi.org/10.5281/zenodo.25391008).
 
 The constellation shells and their hexGrid topologies are reconstructed with
 the [irregular-constellations tool][ic-tool] of the paper

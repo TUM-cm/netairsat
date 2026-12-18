@@ -17,6 +17,7 @@ repository-code: "https://github.com/TUM-cm/netairsat"
 license: LGPL-3.0-or-later
 version: "0.1.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25391008"
 keywords:
   - LEO satellite constellations
   - inter-satellite links
