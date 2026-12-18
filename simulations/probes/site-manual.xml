@@ -1,0 +1,20 @@
+<!--
+  Copyright (C) 2026 Technical University of Munich
+
+  SPDX-License-Identifier: LGPL-3.0-or-later
+
+  SiteProbe, P6a: the site addressed from the station's prefix 100.64.3.0/24
+  (one /25 per Ethernet port), the satellites from 10.x; the site's hosts get
+  a manual default route to the station, no automatic routes at all
+  (addStaticRoutes = false in the ini).
+-->
+<config>
+  <interface hosts="gs" names="eth0" address="100.64.3.1" netmask="255.255.255.128"/>
+  <interface hosts="siteA" names="eth0" address="100.64.3.10" netmask="255.255.255.128"/>
+  <interface hosts="gs" names="eth1" address="100.64.3.129" netmask="255.255.255.128"/>
+  <interface hosts="siteB" names="eth0" address="100.64.3.130" netmask="255.255.255.128"/>
+  <interface hosts="sat1 sat2" address="10.x.x.x" netmask="255.255.255.x"/>
+
+  <route hosts="siteA" destination="0.0.0.0" netmask="0.0.0.0" gateway="100.64.3.1" interface="eth0"/>
+  <route hosts="siteB" destination="0.0.0.0" netmask="0.0.0.0" gateway="100.64.3.129" interface="eth0"/>
+</config>

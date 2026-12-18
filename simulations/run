@@ -1,0 +1,22 @@
+#!/bin/sh
+# Copyright (C) 2026 Technical University of Munich
+#
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Runs a simulation from the command line, e.g.
+#   INET_ROOT=/path/to/inet-4.7.0 ./run -u Cmdenv -c Starlink_20260930_483_43 -r 1
+# INET_ROOT is the INET installation the project was built against. The INET
+# packages excluded with -x need optional features (emulation, OSG, ...) that a
+# default INET build doesn't have; the simulations don't use them.
+cd `dirname $0`
+
+if [ -z "$INET_ROOT" ]; then
+    echo "error: set INET_ROOT to your INET directory, e.g. INET_ROOT=\$HOME/inet-4.7.0 ./run ..." >&2
+    exit 1
+fi
+
+../src/netairsat \
+    -n .:../src:$INET_ROOT/src \
+    -x "inet.linklayer.configurator.gatescheduling.z3;inet.emulation;inet.transportlayer.tcp_lwip;inet.applications.voipstream;inet.visualizer.osg" \
+    --image-path=../images:$INET_ROOT/images \
+    -l $INET_ROOT/src/INET \
+    "$@"

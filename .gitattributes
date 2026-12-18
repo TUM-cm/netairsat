@@ -1,0 +1,11 @@
+# Line endings: normalize text files to LF in the repository
+* text=auto
+
+# Shell scripts and Makefiles must keep LF everywhere, also on Windows
+/simulations/run           text eol=lf
+/simulations/probes/runall text eol=lf
+*.sh                       text eol=lf
+Makefile                   text eol=lf
+
+# Binary files
+*.png binary

@@ -1,0 +1,24 @@
+<!--
+  Copyright (C) 2026 Technical University of Munich
+
+  SPDX-License-Identifier: LGPL-3.0-or-later
+
+  The network configurator's part in SiteNetwork (config Sites, experiments.ini): the
+  sites' links, addressed from their stations' prefixes (the AddressPlan's
+  defaults: gs[2] 100.64.2.0/24, gs[6] 100.64.6.0/24; the stations' GSL
+  interfaces carry .1, so the sites take subnets higher up), one /30 per
+  Ethernet port; and the sites' routes, computed for the sites' hosts only
+  (autoroute, probe P6c): each gets a default route to its station. Nothing
+  else is addressed or routed by the configurator (the AddressPlan and the
+  central routing do the constellation).
+-->
+<config>
+  <interface hosts="gs[2]" names="eth0" address="100.64.2.129" netmask="255.255.255.252"/>
+  <interface hosts="munich[0]" names="eth0" address="100.64.2.130" netmask="255.255.255.252"/>
+  <interface hosts="gs[2]" names="eth1" address="100.64.2.133" netmask="255.255.255.252"/>
+  <interface hosts="munich[1]" names="eth0" address="100.64.2.134" netmask="255.255.255.252"/>
+  <interface hosts="gs[6]" names="eth0" address="100.64.6.129" netmask="255.255.255.252"/>
+  <interface hosts="frankfurt" names="eth0" address="100.64.6.130" netmask="255.255.255.252"/>
+
+  <autoroute sourceHosts="munich[*] frankfurt"/>
+</config>

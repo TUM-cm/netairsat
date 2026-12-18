@@ -1,0 +1,3 @@
+[submodule "vendor/irregular-constellations"]
+	path = vendor/irregular-constellations
+	url = https://github.com/nsg-ethz/irregular-constellations

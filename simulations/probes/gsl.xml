@@ -1,0 +1,20 @@
+<!--
+  Copyright (C) 2026 Technical University of Munich
+
+  SPDX-License-Identifier: LGPL-3.0-or-later
+
+  GslProbe (P2, P4, P7b): fixed addresses for the links present at
+  initialization, the hosts' routes towards their router. The GSL interfaces
+  get no address; their routes come from the probe script at runtime.
+-->
+<config>
+  <interface hosts="hostA" names="ppp0" address="10.1.1.2" netmask="255.255.255.0"/>
+  <interface hosts="r1" names="ppp0" address="10.1.1.1" netmask="255.255.255.0"/>
+  <interface hosts="r2" names="ppp0" address="10.2.1.1" netmask="255.255.255.0"/>
+  <interface hosts="hostB" names="ppp0" address="10.2.1.2" netmask="255.255.255.0"/>
+  <interface hosts="r3" names="ppp0" address="10.2.2.1" netmask="255.255.255.0"/>
+  <interface hosts="hostB" names="ppp1" address="10.2.2.2" netmask="255.255.255.0"/>
+
+  <route hosts="hostA" destination="0.0.0.0" netmask="0.0.0.0" gateway="10.1.1.1" interface="ppp0"/>
+  <route hosts="hostB" destination="10.1.1.0" netmask="255.255.255.0" gateway="10.2.1.1" interface="ppp0"/>
+</config>

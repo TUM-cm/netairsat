@@ -1,0 +1,60 @@
+# Copyright (C) 2026 Technical University of Munich
+#
+# SPDX-License-Identifier: LGPL-3.0-or-later
+#
+# How to cite NetAirSat (https://citation-file-format.github.io).
+cff-version: 1.2.0
+message: "If you use NetAirSat, please cite it using the metadata in this file."
+type: software
+title: "NetAirSat: A LEO Constellation Simulation Framework for OMNeT++/INET"
+authors:
+  - family-names: Bosk
+    given-names: Marcin
+    affiliation: "Technical University of Munich, Chair of Connected Mobility"
+    orcid: "https://orcid.org/0000-0001-6754-9098"
+    website: "https://www.ce.cit.tum.de/cm/research-group/marcin-bosk/"
+repository-code: "https://github.com/TUM-cm/netairsat"
+license: LGPL-3.0-or-later
+version: "0.1.0"
+date-released: "2026-12-18"
+keywords:
+  - LEO satellite constellations
+  - inter-satellite links
+  - routing
+  - network simulation
+  - OMNeT++
+  - INET
+references:
+  # the paper whose irregular-constellations tool generates the shells, as its
+  # authors' CITATION.cff gives it
+  - type: conference-paper
+    title: "All But Regular: Revisiting the Starlink Constellation"
+    authors:
+      - family-names: Ronchetti
+        given-names: Pietro
+      - family-names: Das
+        given-names: Sushovan
+      - family-names: Vanbever
+        given-names: Laurent
+      - family-names: Vissicchio
+        given-names: Stefano
+    collection-title: "Proceedings of the 4th Workshop on LEO Networking and Communication (LEO-NET '26)"
+    conference:
+      name: "4th Workshop on LEO Networking and Communication"
+    year: 2026
+    month: 8
+    publisher:
+      name: "Association for Computing Machinery"
+    doi: "10.1145/3789240.3827597"
+  - type: software
+    title: "irregular-constellations"
+    authors:
+      - family-names: Ronchetti
+        given-names: Pietro
+      - family-names: Das
+        given-names: Sushovan
+      - family-names: Vanbever
+        given-names: Laurent
+      - family-names: Vissicchio
+        given-names: Stefano
+    repository-code: "https://github.com/nsg-ethz/irregular-constellations"

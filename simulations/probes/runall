@@ -1,0 +1,35 @@
+#!/bin/sh
+# Copyright (C) 2026 Technical University of Munich
+#
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Runs the probes (README.md in this folder) in Cmdenv, all of them or
+# the configs given, e.g.
+#   INET_ROOT=/path/to/inet-4.7.0 ./runall
+#   INET_ROOT=/path/to/inet-4.7.0 ./runall P1_DisabledChannel P8a_Ipv4RedirectPrerouting
+# For each config: the findings in simulations/results/probes/<config>.log,
+# Cmdenv's output (errors included) in simulations/results/probes/<config>.out.
+cd `dirname $0`/..
+
+if [ -z "$INET_ROOT" ]; then
+    echo "error: set INET_ROOT to your INET directory, e.g. INET_ROOT=\$HOME/inet-4.7.0 ./runall" >&2
+    exit 1
+fi
+
+CONFIGS="P1_DisabledChannel P2_GslDisconnect P2b_GslHandoverFixed P3_GslAddressing
+P4_UnnumberedRoutes P4b_UnnumberedRoutesFixed P5_QueueDefaults
+P6a_SiteManualRoutes P6b_SiteStaticRoutes P6c_SiteAutoroute
+P7a_Ipv6OverPpp P7b_Ipv6GslHandover P7c_Ipv6GslHandoverLogged
+P8a_Ipv4RedirectPrerouting P8b_Ipv4RedirectForward P8c_Ipv4Hold P8d_Ipv4Replicate
+P8e_Ipv6RedirectPrerouting P8f_Ipv6RedirectForward P8g_Ipv6Replicate P8h_HookPriorities
+P9a_Ipv6HeaderInsertRemove P9b_Ipv6HeaderToHost"
+
+if [ $# -gt 0 ]; then
+    CONFIGS="$*"
+fi
+
+mkdir -p results/probes
+
+for config in $CONFIGS; do
+    ./run -u Cmdenv -f probes/omnetpp.ini -c $config > results/probes/$config.out 2>&1
+    echo "$config: exit $?"
+done
