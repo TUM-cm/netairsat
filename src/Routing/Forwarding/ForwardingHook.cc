@@ -262,7 +262,7 @@ INetfilter::IHook::Result ForwardingHook::carryOut(Packet *packet, const Forward
             break;
 
         case ForwardingDecision::REPLICATE:
-            throw cRuntimeError("REPLICATE is not implemented yet");
+            throw cRuntimeError("REPLICATE is not implemented");
 
         case ForwardingDecision::DROP:
             return drop(packet, decision.dropReason ? decision.dropReason : "dropped by the protocol");

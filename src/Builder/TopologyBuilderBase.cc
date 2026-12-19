@@ -395,7 +395,8 @@ void TopologyBuilderBase::dumpTopology(const char *fileName)
     }
 
     // only satellites with a grid/plane position are part of the graph (the
-    // rest is outside the shell or misaligned), as in the reference
+    // rest is outside the shell or misaligned), as in the
+    // irregular-constellations tool's graphs
     std::vector<int> degree(satellites.size(), 0);
 
     for (auto& entry : edges) {
@@ -422,8 +423,9 @@ void TopologyBuilderBase::dumpTopology(const char *fileName)
 
     out << std::setprecision(12);
 
-    // node-link format of NetworkX with the keys and units of the reference
-    // topologies (vendor/irregular-constellations, Topology::serialize)
+    // node-link format of NetworkX with the keys and units of the
+    // irregular-constellations tool's topologies
+    // (vendor/irregular-constellations, Topology::serialize)
     out << "{\n";
     out << "  \"directed\": false,\n";
     out << "  \"multigraph\": false,\n";

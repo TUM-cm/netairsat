@@ -54,7 +54,10 @@ simple GroundLinkController
         string farGate @enum("terminalIndex","free") = default("terminalIndex");
 
         // satellites below this elevation are not candidates, and a link whose
-        // satellite sets below it is dropped (-90deg: no mask)
+        // satellite sets below it is dropped (-90deg: no mask). The default
+        // is Starlink's minimum elevation as Hypatia uses it: S. Kassing et
+        // al., "Exploring the 'Internet from space' with Hypatia", IMC '20
+        // (https://doi.org/10.1145/3419394.3423635)
         double minElevation @unit(deg) = default(25deg);
 
         // satellites further away are not candidates, and a link whose
@@ -65,7 +68,8 @@ simple GroundLinkController
         // this altitude, as for the ISLs; negative: no check
         double atmosphereAltitude @unit(m) = default(-1m);
 
-        // datarate of the GSL channels
+        // datarate of the GSL channels; the default is an assumption, not a
+        // measured value
         double gslDatarate @unit(bps) = default(1Gbps);
 
         // how often the current link's delay and visibility are checked

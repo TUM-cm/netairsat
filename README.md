@@ -20,9 +20,10 @@ connects ground stations, aircraft in flight and other satellites to them:
   link to one or more satellites at a time, chosen by a replaceable policy.
 - **Routing and traffic:** a central control plane that installs routes into
   the nodes' IPv4 and IPv6 routing tables, per-packet protocols on a
-  forwarding framework (source routing, a DRA-like protocol), sites of plain
-  INET hosts behind the ground stations, and a measurement that follows every
-  datagram (delay, path, hops, drops with their reason).
+  forwarding framework (source routing, and a protocol after the Datagram
+  Routing Algorithm (DRA) of Ekici et al. [[dra]]), sites of plain INET hosts
+  behind the ground stations, and a measurement that follows every datagram
+  (delay, path, hops, drops with their reason).
 
 ## Getting started
 
@@ -319,8 +320,8 @@ Notes:
   no links (the irregular-constellations tool gives them no laser terminals),
   in the plusGrid they do.
 - Satellites launched after the US Space Force catalog passed 69999 have
-  6-digit catalog numbers, which the generated TLE files write in Alpha-5
-  (supported by INET's SGP4).
+  6-digit catalog numbers, which the generated TLE files write in
+  [Alpha-5][alpha5] (supported by INET's SGP4).
 - Ground stations are placed by latitude/longitude in the ini (`*.gs[i]`);
   their policy is `**.gs[*].groundLink.policy.typename`.
 - Aircraft fly great-circle routes with INET's `GnssTrackMobility`, from
@@ -396,3 +397,5 @@ Third-party components and data:
 [sgp4]: https://doi.org/10.2514/6.2006-6753
 [starlink-15s]: https://doi.org/10.1145/3589334.3645328
 [starlink-aviation]: https://doi.org/10.1145/3777912.3839781
+[dra]: https://doi.org/10.1109/90.917071
+[alpha5]: https://www.space-track.org/documentation#tle-alpha5

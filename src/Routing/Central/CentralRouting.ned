@@ -12,8 +12,10 @@ import netairsat.Routing.IControlPlane;
 // The central control plane (docs/design.md, table-based routing): routes to
 // every terminal's prefixes, computed from the link state view and written
 // into the nodes' routing tables, like INET's configurator does once, but
-// again on every link change. Mechanism and decision are separate
-// submodules:
+// again on every link change. It follows the central routing of Hypatia:
+// S. Kassing et al., "Exploring the 'Internet from space' with Hypatia",
+// IMC '20 (https://doi.org/10.1145/3419394.3423635). Mechanism and decision
+// are separate submodules:
 //  - controller: triggers, graph, installation, checks, statistics;
 //  - policy: the route computation (ShortestDelayPolicy by default, or
 //    MinHopPolicy, or any module like IRoutingPolicy);

@@ -31,7 +31,7 @@ import math
 
 EARTH_RADIUS_KM = 6371.0
 
-# airport reference points (deg)
+# the airports' published reference points (deg)
 AIRPORTS = {
     "DOH": (25.2731, 51.6081),     # Doha Hamad
     "JFK": (40.6413, -73.7781),    # New York JFK

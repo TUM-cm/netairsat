@@ -39,6 +39,15 @@ package netairsat.Routing.Addressing;
 simple AddressPlan
 {
     parameters:
+        // the defaults are reserved ranges: 100.64.0.0/10 the shared address
+        // space (J. Weil et al., "IANA-Reserved IPv4 Prefix for Shared
+        // Address Space", RFC 6598, 2012, https://doi.org/10.17487/RFC6598);
+        // 10.255.0.0/16 and 10.0.0.0/16 private addresses (Y. Rekhter et al.,
+        // "Address Allocation for Private Internets", RFC 1918, 1996,
+        // https://doi.org/10.17487/RFC1918); fd00::/32 unique local addresses
+        // (R. Hinden, B. Haberman, "Unique Local IPv6 Unicast Addresses", RFC
+        // 4193, 2005, https://doi.org/10.17487/RFC4193), with a Global ID of
+        // zero instead of a random one
         string terminalPrefixBase = default("100.64.0.0/10");
         int terminalPrefixLength = default(24);
         string terminalPrefixBase6 = default("fd00::/32");
@@ -55,7 +64,9 @@ simple AddressPlan
         string islAddressBase = default("10.0.0.0/16");
 
         // the gate vectors whose interfaces carry the node's router address
-        // (space-separated)
+        // (space-separated), like unnumbered point-to-point links (F. Baker
+        // (ed.), "Requirements for IP Version 4 Routers", RFC 1812, 1995,
+        // https://doi.org/10.17487/RFC1812)
         string unnumberedGates = default("gslg");
 
         bool check = default(true);

@@ -359,7 +359,7 @@ void ProbeHook::modifyHeader(Packet *packet)
         const B length = B(8 + 2 * 16);
 
         auto routing = makeShared<Ipv6RoutingHeader>();
-        routing->setRoutingType(253);       // experimental (RFC 4727)
+        routing->setRoutingType(253);       // experimental (RFC 4727, see SourceRouting.ned)
         routing->setSegmentsLeft(0);        // Ipv6 ignores it at the destination
         routing->setAddressArraySize(2);
         routing->setAddress(0, header->getDestAddress());

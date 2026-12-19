@@ -31,7 +31,7 @@ class IHeaderCarrier
     // adds the header (the packet has none)
     virtual void attach(inet::Packet *packet, const RoutingSegments& segments) = 0;
 
-    // replaces the header's contents (e.g. the next checkpoint in transit)
+    // replaces the header's contents (e.g. DraRouting's new target in transit)
     virtual void update(inet::Packet *packet, const RoutingSegments& segments) = 0;
 
     // takes the header off (no-op without one)

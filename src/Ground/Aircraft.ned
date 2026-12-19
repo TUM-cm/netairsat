@@ -22,7 +22,7 @@ import inet.mobility.single.GnssTrackMobility;
 // The elevation mask of its GroundLink is measured against the local horizon,
 // not against the fuselage (roll and pitch are ignored).
 //
-// The Ethernet ports for the devices on board are not instantiated yet
+// By default the aircraft has no Ethernet ports for devices on board
 // (numEthInterfaces = 0).
 //
 module Aircraft extends SatelliteTerminal

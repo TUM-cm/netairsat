@@ -62,15 +62,18 @@ simple GridTopologyImporter
         // addition to the naive hexGrid)
         bool patchHoles = default(false);
 
-        // datarate of the ISLs (the satellites' PPP interfaces take it over)
+        // datarate of the ISLs (the satellites' PPP interfaces take it over);
+        // the default is an assumption, not a measured value
         double islDatarate @unit(bps) = default(10Gbps);
 
         // links whose chord passes below Earth radius + this altitude are not
-        // realizable: disabled as long as that holds
+        // realizable: disabled as long as that holds (the default: 100 km, as
+        // in the irregular-constellations tool)
         double atmosphereAltitude @unit(m) = default(100km);
 
         // links outside this distance range are disabled during the run (the
-        // reference topologies have no length limits, hence the wide defaults)
+        // irregular-constellations tool's topologies have no length limits,
+        // hence the wide defaults)
         int minIslLength @unit(m) = default(0km);
         int maxIslLength @unit(m) = default(10000km);
 

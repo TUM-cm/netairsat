@@ -25,7 +25,8 @@ import inet.mobility.single.SatelliteMobility;
 // Visibility: a satellite of the shell can be above, below or beside it, so
 // its GroundLink sets no elevation mask; instead the satellites must be within
 // the range of its terminal and the line to them must clear the atmosphere
-// (see GroundLinkController). The nearest satellite has the lowest delay, and
+// (see GroundLinkController; 100 km, as for the ISLs and in the
+// irregular-constellations tool). The nearest satellite has the lowest delay, and
 // the elevation means little here: NearestSatellitePolicy by default.
 //
 module UserSatellite extends SatelliteTerminal

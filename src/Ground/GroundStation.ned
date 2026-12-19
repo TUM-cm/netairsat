@@ -17,9 +17,8 @@ import inet.mobility.static.StationaryMobility;
 // The location is set in the ini: mobility.initialLatitude, initialLongitude
 // and initialAltitude.
 //
-// The Ethernet ports for the devices behind the station are not instantiated
-// yet (numEthInterfaces = 0): set **.gs[*].numEthInterfaces to give the
-// station ports.
+// By default the station has no Ethernet ports for devices behind it
+// (numEthInterfaces = 0): set **.gs[*].numEthInterfaces to give it ports.
 //
 module GroundStation extends SatelliteTerminal
 {

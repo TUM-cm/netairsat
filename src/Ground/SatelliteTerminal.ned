@@ -39,6 +39,8 @@ module SatelliteTerminal extends GslRouter
 
         // "endpoint": originates and receives traffic for its prefixes only;
         // "router": also relays other terminals' traffic between its GSLs
+        // (ground relays, after Handley, HotNets '19, and Hauri et al.,
+        // HotNets '20; see docs/design.md, terminal roles)
         string mode = default("endpoint");
 
         // the prefixes the terminal owns, IPv4 (e.g. "100.64.3.0/24") and IPv6

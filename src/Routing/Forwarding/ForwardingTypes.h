@@ -48,10 +48,10 @@ inline const char *forwardingStageName(ForwardingStage stage)
 
 // the routing header's contents, independent of its encoding (the carrier's):
 // a protocol's routing type and a list of IPv6 addresses (segments), e.g. the
-// nodes of a source route or a GCR checkpoint list, and how many are left
+// nodes of a source route, and how many are left
 struct RoutingSegments
 {
-    int type = 253;                         // routing type (253: experimental, RFC 4727)
+    int type = 253;                         // routing type (253: experimental, RFC 4727, see SourceRouting.ned)
     std::vector<inet::Ipv6Address> segments;
     int segmentsLeft = 0;
 };
@@ -86,7 +86,7 @@ struct ForwardingDecision
     {
         USE_ROUTING_TABLE,  // forward (or deliver) by the node's routing table
         SEND,               // send on interfaceIds[0], bypassing the routing table
-        REPLICATE,          // send copies on all interfaceIds (not implemented yet)
+        REPLICATE,          // send copies on all interfaceIds (not implemented)
         DROP                // drop, with dropReason
     };
 

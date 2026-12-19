@@ -33,7 +33,7 @@ package netairsat.Routing.Forwarding;
 // (with a packetDropped signal, the reason counted and named to the
 // measurement: Ipv6 deletes a dropped datagram without one), or any of these
 // after a processing delay (the datagram held and reinjected). Replication
-// is not implemented yet.
+// is not implemented.
 //
 // Its priority puts it after the measurement's hook (1000000), so the
 // measurement sees every hop even of a datagram held here (a reinjected

@@ -22,7 +22,7 @@ moduleinterface IForwarding
 
 //
 // A per-packet forwarding protocol's decisions (IForwardingProtocol.h), the
-// submodule protocol of Forwarding: SourceRouting, later GCR.
+// submodule protocol of Forwarding: SourceRouting or DraRouting.
 //
 moduleinterface IForwardingProtocol
 {

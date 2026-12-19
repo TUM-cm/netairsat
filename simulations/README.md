@@ -87,7 +87,7 @@ the routing and the link state fatal.
 | `RouterTest` | the mesh of `ScaleTest` with Warsaw and Washington in mode `"router"`, relaying between their GSLs | 10 min | Qianfan, Iridium NEXT |
 | `Ipv6Test` | the traffic of `ShellBase` again over IPv6, side by side with IPv4, plus TCP and pings from an aircraft | 24 h | Iridium NEXT, Qianfan, Starlink 360_53 |
 | `SourceRoutingTest` | `Ipv6Test` with every IPv6 datagram source-routed (`SourceRouting`) | 24 h | Iridium NEXT, Qianfan, Starlink 360_53 |
-| `DraTest` | `Ipv6Test` with every IPv6 datagram routed hop by hop on the grid (`DraRouting`) | 24 h | Iridium NEXT, Qianfan, Starlink 360_53 |
+| `DraTest` | `Ipv6Test` with every IPv6 datagram routed hop by hop on the grid (`DraRouting`, after [DRA](../docs/design.md#per-packet-routing-the-forwarding-framework)) | 24 h | Iridium NEXT, Qianfan, Starlink 360_53 |
 | `SiteTunnelTest` | `Sites` with the sites' IPv4 carried in IPv6 and source-routed | 1 h | Qianfan |
 | `CompareRouting` | five endpoint pairs pinged every 100 ms; shortest delay, min hop, source routing and DRA-like, each with routes recomputed every 100 ms, every 1 s or on link changes only (36 runs) | 30 min | Starlink 360_53 |
 | `CompareRelays` | the same pairs with every station in mode `"endpoint"` or `"router"` (6 runs) | 30 min | Starlink 360_53 |

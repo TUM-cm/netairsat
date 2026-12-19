@@ -73,7 +73,9 @@ struct ProvidedLink
     cModule *b = nullptr;
     cGate *bOut = nullptr;
     bool enabled = true;        // usable for traffic now
-    bool draining = false;      // about to be switched, traffic should leave it (not used yet)
+    // about to be switched, traffic should leave it: the routing leaves such
+    // links out; no provider sets it
+    bool draining = false;
 };
 
 // the shell, from the grid file of the generated config

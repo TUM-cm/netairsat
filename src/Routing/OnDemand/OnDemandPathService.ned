@@ -16,10 +16,13 @@ package netairsat.Routing.OnDemand;
 //  - the graph: the link state view's enabled, not draining links, built
 //    again when the view changes (its version) or is older than
 //    refreshInterval (the lengths follow the nodes);
-//  - per destination asked for, one Dijkstra from it over the graph, as the
-//    central policies: a path passes only through satellites and terminals
-//    in mode "router"; it gives every source's path to that destination,
-//    kept until the graph is built again;
+//  - per destination asked for, one run of Dijkstra's algorithm from it over
+//    the graph (E. W. Dijkstra, "A note on two problems in connexion with
+//    graphs", Numerische Mathematik 1, 1959,
+//    https://doi.org/10.1007/BF01386390), as the central policies: a path
+//    passes only through satellites and terminals in mode "router"; it
+//    gives every source's path to that destination, kept until the graph is
+//    built again;
 //  - the metric: "delay" (length / c + perHopDelay, ShortestDelayPolicy) or
 //    "hops" (fewest hops, ties by delay, MinHopPolicy).
 // Records the paths asked for and not found, the graphs built, the trees

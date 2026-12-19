@@ -15,7 +15,8 @@ The design follows two principles throughout:
 - **Mechanism and decision are separate.** Wherever there is a choice (which
   satellite a terminal links to, which routes are installed, how a packet is
   forwarded), a mechanism module carries the choice out and a replaceable
-  decision module, selected by `typename` in the ini, makes it.
+  decision module, selected by `typename` in the ini, makes it: the
+  separation of policy and mechanism [[hydra]].
 
 ## Contents
 
@@ -25,6 +26,7 @@ The design follows two principles throughout:
 - [Measurement](#measurement)
 - [Coexistence with INET](#coexistence-with-inet)
 - [INET behaviour the design relies on](#inet-behaviour-the-design-relies-on)
+- [Related simulators](#related-simulators)
 - [Limitations](#limitations)
 - [References](#references)
 
@@ -179,14 +181,17 @@ Per terminal, a `GroundLink` compound holds the mechanism and the decision:
   user terminals to satellites [[starlink-15s]].
 
 **Visibility.** For ground stations and aircraft, a satellite is a candidate
-above an elevation mask (`minElevation`). The elevation is measured against
-the local horizon at the terminal's current position, so a moving aircraft
-gets correct values; its roll and pitch are ignored. A user satellite can
-look up, down or sideways, so for it the mask is off and two other limits
-apply instead: the range of its terminal (`maxRange`, 5,000 km by default)
-and a line of sight clear of the Earth and its atmosphere (the same test as
-for the ISLs, `src/Common/LineOfSight.h`). Its default policy is
-`NearestSatellitePolicy`, the shortest range being the shortest delay.
+above an elevation mask (`minElevation`; the default, 25°, is Starlink's
+minimum elevation as Hypatia uses it [[hypatia]]; the scenarios set their
+own). The elevation is measured against the local horizon at the terminal's
+current position, so a moving aircraft gets correct values; its roll and pitch
+are ignored. A user satellite can look up, down or sideways, so for it the
+mask is off and two other limits apply instead: the range of its terminal
+(`maxRange`, 5,000 km by default) and a line of sight clear of the Earth and
+its atmosphere (the same test as for the ISLs, `src/Common/LineOfSight.h`).
+Its default policy is `NearestSatellitePolicy`, the shortest range being the
+shortest delay; with one link it is Hypatia's mode in which a ground station
+connects to its nearest satellite [[hypatia]].
 
 **`GslPpp`.** INET's `Ppp` cancels a transmission cut by a disconnect but
 keeps the frame; after the next connect it believes it is still sending and
@@ -267,17 +272,23 @@ with no changes to the protocols.
 Assigned at initialization, independent of the control plane in use:
 
 - every terminal owns fixed prefixes (`prefixes`, default a /24 of
-  `100.64.0.0/10` per terminal; `prefixes6`, default a /48 of `fd00::/32`),
+  `100.64.0.0/10`, the shared address space [[rfc6598]], per terminal;
+  `prefixes6`, default a /48 of `fd00::/32`, unique local addresses
+  [[rfc4193]], though with a Global ID of zero instead of a random one),
   independent of the satellite it is linked to, so addresses don't change at
   handovers;
-- every ISL gets a /30 of `islAddressBase` (`10.0.0.0/16`) in one pass. The
+- every satellite gets a router address of `satelliteAddressBase`
+  (`10.255.0.0/16`; IPv6: `fd00:ffff::/96`);
+- every ISL gets a /30 of `islAddressBase` (`10.0.0.0/16`; like the
+  satellites' addresses, private addresses [[rfc1918]]) in one pass. The
   network configurator assigns no addresses in the shells, since its search
   for free subnets takes hours on the largest shells; IPv6 ISLs use
   link-local addresses;
-- GSL interfaces borrow router addresses: a terminal's its own, a
-  satellite's one of its own. They need an address, because INET's `Ipv4`
-  delivers a packet that arrives on an interface without an address to the
-  node itself instead of forwarding it;
+- GSL interfaces borrow router addresses, like unnumbered point-to-point
+  links [[rfc1812]]: a terminal's its own, a satellite's one of its own.
+  They need an address, because INET's `Ipv4` delivers a packet that arrives
+  on an interface without an address to the node itself instead of
+  forwarding it;
 - the network behind a terminal is addressed from its prefixes by INET's
   configurator, as usual.
 
@@ -295,9 +306,10 @@ policies:
 - it builds a `RoutingGraph` (satellites and terminals, edges with their
   outgoing interface, length, datarate and kind) and asks the policy
   (`IRoutingPolicy`) for the next hop of every node towards every
-  destination terminal. `ShortestDelayPolicy` (default) runs one Dijkstra per
-  destination on length / c, as delay-shortest routing over the ISL graph
-  does [[handley-delay]], [[hypatia]]; `MinHopPolicy` counts hops, ties broken
+  destination terminal. `ShortestDelayPolicy` (default) runs Dijkstra's
+  algorithm [[dijkstra]] once per destination on length / c, as
+  delay-shortest routing over the ISL graph does [[handley-delay]],
+  [[hypatia]]; `MinHopPolicy` counts hops, ties broken
   by delay. A path starts and ends at a terminal; only terminals in mode
   `"router"` appear inside one;
 - it installs the result through one `IRouteInstaller` per address family,
@@ -336,13 +348,21 @@ for all nodes at once:
   stages, which sees only its context, its neighbour view and the packet's
   header;
 - **the carrier** (`IHeaderCarrier`): where the protocol's header goes; by
-  default `Ipv6RoutingHeaderCarrier`, an IPv6 routing extension header of a
-  routing type of our own, the natural place for segment routing
-  [[srh]]. The ingress adds it, the egress removes it.
+  default `Ipv6RoutingHeaderCarrier`, an IPv6 routing extension header
+  [[rfc8200]] of a routing type of our own (253 for `SourceRouting`, 254 for
+  `DraRouting`, the two for experiments [[rfc4727]]), the natural place for
+  segment routing [[srh]]. The ingress adds it, the egress removes it. Unlike
+  RFC 8200's routing header, which only the node named in the destination
+  address processes (segment routing moves the next segment there), ours is
+  read at every node on the way, the destination address stays the
+  destination terminal's, and the segments-left field holds what the
+  protocol puts there (`DraRouting`: its retargets). INET's `Ipv6` forwards
+  such a packet without looking at the header (probe P9).
 
 Packets that carry a routing header are IPv6. IPv4 follows the routing
 tables, except a site's IPv4 traffic with `encapsulateIpv4`: the terminals
-carry it in IPv6 across the constellation, so a per-packet protocol routes it
+tunnel it in IPv6 [[rfc2473]] across the constellation, so a per-packet
+protocol routes it
 too, and the sites see plain IPv4 at both ends. A packet without a header
 (e.g. an ICMPv6 error a satellite originates) goes by the routing table, so
 per-packet protocols can be partial and coexist with the tables.
@@ -350,7 +370,8 @@ per-packet protocols can be partial and coexist with the tables.
 Protocols in place:
 
 - **`SourceRouting`:** topological source routing. The ingress lists every
-  node of the path (from the central controller or `OnDemandRouting`), each
+  node of the path (from the central controller or `OnDemandRouting`, as a
+  path computation element [[pce]] would give it), each
   node sends the packet to the next one in the list over its link to that
   neighbour. A packet keeps its path even when the routes change while it is
   in flight; a link of the path gone by then is a drop with a reason or a
@@ -415,6 +436,19 @@ networks, how INET 4.7 behaves where the design depends on it:
 | An IPv6 routing header of our own type | inserted, updated in transit and removed without loss; transit nodes ignore it | `Ipv6RoutingHeaderCarrier` |
 | A site behind a station | addressed from the station's prefix; `<autoroute sourceHosts>` keeps routes out of the satellites | how the sites are configured |
 
+## Related simulators
+
+Hypatia [[hypatia]] simulates LEO constellations at packet level in ns-3,
+StarPerf [[starperf]] characterizes the network performance of
+mega-constellations, Celestial [[celestial]] emulates a constellation to test
+software at the LEO edge, and the CNI Open Source Satellite Simulator
+[[os3]] is an earlier satellite simulator on OMNeT++. NetAirSat stays inside
+OMNeT++ and INET: every node is an INET router with INET's own IPv4 and IPv6,
+the shells come from measured snapshots with their irregular grids, the
+terminals (ground stations, aircraft and user satellites) choose their
+satellites at runtime, and any INET network can be attached behind a ground
+station.
+
 ## Limitations
 
 - **Scale of the terminals:** every satellite has a GSL interface per
@@ -463,6 +497,33 @@ networks, how INET 4.7 behaves where the design depends on it:
 - C. Filsfils, D. Dukes, S. Previdi, J. Leddy,
   S. Matsushima, D. Voyer. [*IPv6 Segment Routing Header (SRH)*][srh].
   RFC 8754, 2020.
+- E. W. Dijkstra. [*A Note on Two Problems in Connexion with
+  Graphs*][dijkstra]. Numerische Mathematik 1, 1959.
+- A. Farrel, J.-P. Vasseur, J. Ash. [*A Path Computation Element
+  (PCE)-Based Architecture*][pce]. RFC 4655, 2006.
+- B. Fenner. [*Experimental Values in IPv4, IPv6, ICMPv4, ICMPv6, UDP, and
+  TCP Headers*][rfc4727]. RFC 4727, 2006.
+- A. Conta, S. Deering. [*Generic Packet Tunneling in IPv6
+  Specification*][rfc2473]. RFC 2473, 1998.
+- Z. Lai, H. Li, J. Li. [*StarPerf: Characterizing Network Performance for
+  Emerging Mega-Constellations*][starperf]. ICNP 2020, IEEE.
+- T. Pfandzelter, D. Bermbach. [*Celestial: Virtual Software System Testbeds
+  for the LEO Edge*][celestial]. Middleware '22, ACM.
+- S. Niehoefer, S. Subik, C. Wietfeld. [*The CNI Open Source Satellite
+  Simulator based on OMNeT++*][os3]. SIMUTools 2013, ICST.
+- S. Deering, R. Hinden. [*Internet Protocol, Version 6 (IPv6)
+  Specification*][rfc8200]. RFC 8200, 2017.
+- J. Weil, V. Kuarsingh, C. Donley, C. Liljenstolpe, M. Azinger.
+  [*IANA-Reserved IPv4 Prefix for Shared Address Space*][rfc6598]. RFC 6598,
+  2012.
+- Y. Rekhter, B. Moskowitz, D. Karrenberg, G. J. de Groot, E. Lear.
+  [*Address Allocation for Private Internets*][rfc1918]. RFC 1918, 1996.
+- R. Hinden, B. Haberman. [*Unique Local IPv6 Unicast Addresses*][rfc4193].
+  RFC 4193, 2005.
+- F. Baker (ed.). [*Requirements for IP Version 4 Routers*][rfc1812].
+  RFC 1812, 1995.
+- R. Levin, E. Cohen, W. Corwin, F. Pollack, W. Wulf. [*Policy/Mechanism
+  Separation in Hydra*][hydra]. SOSP '75, ACM.
 
 [ic-tool]: https://github.com/nsg-ethz/irregular-constellations
 [ic-cff]: https://github.com/nsg-ethz/irregular-constellations/blob/main/CITATION.cff
@@ -476,3 +537,16 @@ networks, how INET 4.7 behaves where the design depends on it:
 [no-isl]: https://doi.org/10.1145/3422604.3425938
 [dra]: https://doi.org/10.1109/90.917071
 [srh]: https://doi.org/10.17487/RFC8754
+[dijkstra]: https://doi.org/10.1007/BF01386390
+[pce]: https://doi.org/10.17487/RFC4655
+[rfc4727]: https://doi.org/10.17487/RFC4727
+[rfc2473]: https://doi.org/10.17487/RFC2473
+[starperf]: https://doi.org/10.1109/ICNP49622.2020.9259357
+[celestial]: https://doi.org/10.1145/3528535.3531517
+[os3]: https://doi.org/10.4108/icst.simutools.2013.251580
+[rfc8200]: https://doi.org/10.17487/RFC8200
+[rfc6598]: https://doi.org/10.17487/RFC6598
+[rfc1918]: https://doi.org/10.17487/RFC1918
+[rfc4193]: https://doi.org/10.17487/RFC4193
+[rfc1812]: https://doi.org/10.17487/RFC1812
+[hydra]: https://doi.org/10.1145/800213.806531

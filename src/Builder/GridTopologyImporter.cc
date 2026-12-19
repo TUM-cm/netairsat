@@ -14,10 +14,11 @@ Define_Module(GridTopologyImporter);
 // The ISLs are wired while the network is built (wireIsls(), called by
 // ConstellationNetwork), like connections written in NED: PPP and the network
 // configurator find them in place when they initialize. Everything that needs
-// the satellites' positions (delays, the atmosphere check, the reference
-// check) follows at initialization, in a stage after the mobility: INET orders
-// its stages by their declared dependencies only, and none of its stages
-// depends on SINGLE_MOBILITY, so the order has to be declared here.
+// the satellites' positions (delays, the atmosphere check, the length check
+// against the irregular-constellations tool) follows at initialization, in a
+// stage after the mobility: INET orders its stages by their declared
+// dependencies only, and none of its stages depends on SINGLE_MOBILITY, so
+// the order has to be declared here.
 // (defined in namespace inet like INET's own stages, whose macros it uses)
 namespace inet {
 Define_InitStage(ISL_STATE);

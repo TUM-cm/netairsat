@@ -38,13 +38,19 @@ package netairsat.Routing.Forwarding;
 //    goes on by the routing tables from there, so it cannot oscillate
 //    between greedy and table hops; or "drop".
 //
-// The destination's location is an oracle here (exact, instant); a location
-// service with its own traffic and stale answers is left to a future protocol.
+// The destination's location is an oracle here (exact and instant); there is
+// no location service with its own traffic and stale answers. Segments left
+// holds the retargets (255: given up), not what RFC 8200 means by it (S.
+// Deering, R. Hinden, "Internet Protocol, Version 6 (IPv6) Specification",
+// RFC 8200, 2017, https://doi.org/10.17487/RFC8200); see docs/design.md, the
+// carrier.
 //
 simple DraRouting like IForwardingProtocol
 {
     parameters:
-        int routingType = default(252);         // experimental, not SourceRouting's 253
+        // 254: the other routing type for experiments (RFC 4727, see
+        // SourceRouting, which uses 253)
+        int routingType = default(254);
         int maxRetargets = default(3);
         string onNoProgress = default("routingTable");  // "routingTable" or "drop"
 

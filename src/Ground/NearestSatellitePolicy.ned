@@ -12,7 +12,9 @@ package netairsat.Ground;
 // held for a fixed time (static duration); when it is due, it keeps its
 // satellite if that is still among the K nearest, otherwise it takes the
 // nearest one no other link uses. With no satellite left for a link it asks
-// again after retryInterval.
+// again after retryInterval. With one link it is the nearest-satellite mode
+// of Hypatia's ground stations: S. Kassing et al., "Exploring the 'Internet
+// from space' with Hypatia", IMC '20 (https://doi.org/10.1145/3419394.3423635).
 //
 simple NearestSatellitePolicy like IGroundLinkPolicy
 {

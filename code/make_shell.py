@@ -87,12 +87,18 @@ class Constellation:
 # ---------------------------------------------------------------------------
 # TLE generation from CelesTrak's JSON (OMM) element sets
 #
+# The formats: T. S. Kelso, "A New Way to Obtain GP Data (aka TLEs)",
+# CelesTrak (https://celestrak.org/NORAD/documentation/gp-data-formats.php),
+# for the TLE and the JSON of the OMM keywords (CCSDS 502.0-B-3, Orbit Data
+# Messages); Alpha-5: Space-Track.org, Help Documentation
+# (https://www.space-track.org/documentation#tle-alpha5).
+#
 # Tested against CelesTrak's own TLE download of the same element sets
 # (snapshot 2026-09-30): identical character by
 # character except, rarely, the last digit of BSTAR.
 # ---------------------------------------------------------------------------
 
-ALPHA5 = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # Alpha-5 letters, I and O are not used
+ALPHA5 = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # Alpha-5 letters, I and O are not used (Space-Track)
 
 
 def tle_catalog_number(number):
@@ -497,7 +503,7 @@ def compare_with_downloaded_tle(snapshot, constellation, tle):
 
 
 EARTH_RADIUS_KM = 6378.137
-ATMOSPHERE_KM = 100.0
+ATMOSPHERE_KM = 100.0      # as GridTopologyImporter and the irregular-constellations tool
 
 
 def shell_grid(out, row):

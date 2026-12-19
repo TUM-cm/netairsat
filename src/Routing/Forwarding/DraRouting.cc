@@ -29,7 +29,7 @@ class DraRouting : public cSimpleModule, public IForwardingProtocol
   protected:
     static const int BY_ROUTING_TABLE = 255;     // segments left: greedy given up
 
-    int routingType = 252;
+    int routingType = 254;
     int maxRetargets = 3;
     bool noProgressByRoutingTable = true;
 
