@@ -440,14 +440,17 @@ networks, how INET 4.7 behaves where the design depends on it:
 
 Hypatia [[hypatia]] simulates LEO constellations at packet level in ns-3,
 StarPerf [[starperf]] characterizes the network performance of
-mega-constellations, Celestial [[celestial]] emulates a constellation to test
-software at the LEO edge, and the CNI Open Source Satellite Simulator
-[[os3]] is an earlier satellite simulator on OMNeT++. NetAirSat stays inside
-OMNeT++ and INET: every node is an INET router with INET's own IPv4 and IPv6,
-the shells come from measured snapshots with their irregular grids, the
-terminals (ground stations, aircraft and user satellites) choose their
-satellites at runtime, and any INET network can be attached behind a ground
-station.
+mega-constellations, StarryNet [[starrynet]] lets researchers evaluate
+integrated space and terrestrial networks in emulation, and Celestial
+[[celestial]] emulates a constellation to test software at the LEO edge. On
+OMNeT++, the CNI Open Source Satellite Simulator [[os3]] is an earlier
+satellite simulator, and FLoRaSat [[florasat]] simulates LoRa-based
+direct-to-satellite IoT networks, in its second version with cross-linked LEO
+constellations [[florasat2]]. NetAirSat stays inside OMNeT++ and INET: every
+node is an INET router with INET's own IPv4 and IPv6, the shells come from
+measured snapshots with their irregular grids, the terminals (ground stations,
+aircraft and user satellites) choose their satellites at runtime, and any INET
+network can be attached behind a ground station.
 
 ## Limitations
 
@@ -511,6 +514,14 @@ station.
   for the LEO Edge*][celestial]. Middleware '22, ACM.
 - S. Niehoefer, S. Subik, C. Wietfeld. [*The CNI Open Source Satellite
   Simulator based on OMNeT++*][os3]. SIMUTools 2013, ICST.
+- Z. Lai et al. [*StarryNet: Empowering Researchers to Evaluate Futuristic
+  Integrated Space and Terrestrial Networks*][starrynet]. NSDI '23, USENIX.
+- J. A. Fraire, P. Madoery, M. Ait Mesbah, O. Iova, F. Valois. [*Simulating
+  LoRa-Based Direct-to-Satellite IoT Networks with FLoRaSat*][florasat].
+  WoWMoM 2022, IEEE.
+- A. Y. Choquenaira-Florez, R. Ohs, J. A. Fraire, H. Rivano. [*FLoRaSat 2:
+  Simulating Cross-Linked Direct-to-Satellite IoT LEO
+  Constellations*][florasat2]. ASMS/SPSC 2025, IEEE.
 - S. Deering, R. Hinden. [*Internet Protocol, Version 6 (IPv6)
   Specification*][rfc8200]. RFC 8200, 2017.
 - J. Weil, V. Kuarsingh, C. Donley, C. Liljenstolpe, M. Azinger.
@@ -544,6 +555,9 @@ station.
 [starperf]: https://doi.org/10.1109/ICNP49622.2020.9259357
 [celestial]: https://doi.org/10.1145/3528535.3531517
 [os3]: https://doi.org/10.4108/icst.simutools.2013.251580
+[starrynet]: https://www.usenix.org/conference/nsdi23/presentation/lai-zeqi
+[florasat]: https://doi.org/10.1109/WoWMoM54355.2022.00072
+[florasat2]: https://doi.org/10.1109/ASMS/SPSC64465.2025.10946025
 [rfc8200]: https://doi.org/10.17487/RFC8200
 [rfc6598]: https://doi.org/10.17487/RFC6598
 [rfc1918]: https://doi.org/10.17487/RFC1918
