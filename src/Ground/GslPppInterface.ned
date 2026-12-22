@@ -1,7 +1,7 @@
 //
 // Copyright (C) 2005 OpenSim Ltd.
 // Copyright (C) 2026 Technical University of Munich
-// Modified for this project: GslPpp in place of Ppp (see below).
+// Modified for this project in 2026: GslPpp in place of Ppp (see below).
 //
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //

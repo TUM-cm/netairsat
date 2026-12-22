@@ -363,8 +363,12 @@ these exceptions:
   Software Foundation, Inc.;
 - `src/Ground/GslPppInterface.ned`: modified from INET's `PppInterface`,
   copyright OpenSim Ltd. as well (LGPL-3.0-or-later);
-- `simulations/ConstellationNetwork.ned` and the mobility and visualization
-  settings in `simulations/*.ini`: based on INET's satellite example,
+- `simulations/ConstellationNetwork.ned`: based on
+  `examples/mobility/SatelliteNetwork.ned` of INET 4.7.0, modified in 2026,
+  copyright of the INET authors as well (LGPL-3.0-or-later);
+- `simulations/*.ini` except `experiments.ini`: parts of the mobility and
+  visualization settings, and the example flights in `omnetpp.ini`, are based
+  on `examples/mobility/omnetpp.ini` of INET 4.7.0, modified in 2026,
   copyright of the INET authors as well (LGPL-3.0-or-later);
 - `vendor/irregular-constellations`: a separate project under its own
   copyright and license (see below);
