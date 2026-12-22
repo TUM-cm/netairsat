@@ -363,11 +363,14 @@ these exceptions:
   Software Foundation, Inc.;
 - `src/Ground/GslPppInterface.ned`: modified from INET's `PppInterface`,
   copyright OpenSim Ltd. as well (LGPL-3.0-or-later);
+- `simulations/ConstellationNetwork.ned` and the mobility and visualization
+  settings in `simulations/*.ini`: based on INET's satellite example,
+  copyright of the INET authors as well (LGPL-3.0-or-later);
 - `vendor/irregular-constellations`: a separate project under its own
   copyright and license (see below);
 - `images/Constellation.png`: a screenshot of the simulation that shows the
-  world map and icons of INET (LGPL-3.0-or-later, copyright of their
-  respective authors).
+  world map and icons of INET (LGPL-3.0-or-later) and the building icon of
+  OMNeT++ (Academic Public License), copyright of their respective authors.
 
 Large parts of NetAirSat were written with AI coding assistants (see
 [Collaborators](#collaborators)). The copyright covers the authors'

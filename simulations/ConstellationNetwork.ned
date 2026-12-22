@@ -1,5 +1,7 @@
 //
 // Copyright (C) 2026 Technical University of Munich
+// Based on examples/mobility/SatelliteNetwork.ned of INET 4.7.0, copyright
+// of the INET authors. Modified for this project in 2026.
 //
 // SPDX-License-Identifier: LGPL-3.0-or-later
 //
